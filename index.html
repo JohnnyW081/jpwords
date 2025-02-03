@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日语单词千词斩</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>日语单词千词斩</h1>
+            <div class="stats">
+                <div>总单词数: <span id="total">0</span></div>
+                <div>已掌握: <span id="mastered">0</span></div>
+                <div>当前时间: <span id="current-time"></span></div>
+                <button id="show-mastered">已掌握列表</button>
+            </div>
+        </header>
+
+        <main>
+            <nav class="pos-filter">
+                <button data-pos="">全部</button>
+                <button data-pos="动词（一段）">动词（一段）</button>
+                <button data-pos="动词（五段）">动词（五段）</button>
+                <button data-pos="名词">名词</button>
+                <button data-pos="形容词">形容词</button>
+                <button data-pos="副词">副词</button>
+            </nav>
+
+            <div class="flashcard-container">
+                <div class="flashcard" id="flashcard">
+                    <div class="front">
+                        <div class="kanji" id="kanji">汉字</div>
+                        <div class="pos" id="pos">词性</div>
+                    </div>
+                    <div class="back">
+                        <div class="kana" id="kana">假名</div>
+                        <div class="definition" id="definition">释义</div>
+                        <div class="example" id="example">例句</div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button id="prev">← 上一个</button>
+                    <button id="master">标记掌握</button>
+                    <button id="next">下一个 →</button>
+                </div>
+            </div>
+        </main>
+
+        <div id="master-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>已掌握单词</h2>
+                <div id="master-list"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
