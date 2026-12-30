@@ -19,35 +19,35 @@
         </header>
 
         <main>
-            <nav class="pos-filter">
-                <button data-pos="">全部</button>
-                <button data-pos="动词（一段）">动词（一段）</button>
-                <button data-pos="动词（五段）">动词（五段）</button>
-                <button data-pos="名词">名词</button>
-                <button data-pos="形容词">形容词</button>
-                <button data-pos="副词">副词</button>
-            </nav>
+            <nav class="pos-filter" id="pos-filter"></nav>
 
             <div class="flashcard-container">
                 <div class="flashcard" id="flashcard">
                     <div class="front">
                         <div class="kanji" id="kanji">汉字</div>
                         <div class="pos" id="pos">词性</div>
+                        <div class="hint">点击卡片翻面</div>
                     </div>
                     <div class="back">
                         <div class="kana" id="kana">假名</div>
                         <div class="definition" id="definition">释义</div>
-                        <div class="example" id="example">例句</div>
+                        <div class="example" id="example"></div>
+                        <div class="example-zh" id="example-zh"></div>
                     </div>
                 </div>
-                
+
                 <div class="controls">
                     <button id="prev">← 上一个</button>
                     <button id="master">标记掌握</button>
                     <button id="next">下一个 →</button>
                 </div>
+                <div class="progress" id="progress"></div>
             </div>
         </main>
+
+        <footer class="credit">
+            词表：JLPT N5+N4（tanos.co.uk，CC BY）· 释义：Jamdict-CN（MIT / JMdict）· 例句：Tatoeba（CC BY 2.0）
+        </footer>
 
         <div id="master-modal" class="modal">
             <div class="modal-content">
