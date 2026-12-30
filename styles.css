@@ -13,7 +13,7 @@
 }
 
 body {
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   background: var(--background);
   color: var(--text);
   line-height: 1.6;
@@ -40,6 +40,7 @@ h1 {
   display: flex;
   gap: 2rem;
   justify-content: center;
+  align-items: center;
   margin: 1rem 0;
   flex-wrap: wrap;
 }
@@ -72,6 +73,13 @@ button:hover {
 
 .pos-filter button {
   background: var(--accent);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+.pos-filter button.active {
+  background: var(--primary);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary);
 }
 
 .flashcard-container {
@@ -84,6 +92,7 @@ button:hover {
   height: 400px;
   perspective: 1000px;
   margin-bottom: 2rem;
+  cursor: pointer;
 }
 
 .flashcard > div {
@@ -112,6 +121,18 @@ button:hover {
   font-size: 3.5rem;
   margin-bottom: 1rem;
   font-weight: 500;
+  text-align: center;
+}
+
+.pos {
+  color: #999;
+  font-size: 1rem;
+}
+
+.hint {
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+  color: #bbb;
 }
 
 .kana {
@@ -123,11 +144,20 @@ button:hover {
 .definition {
   font-size: 1.2rem;
   margin-bottom: 1rem;
+  text-align: center;
 }
 
 .example {
   font-style: italic;
   color: #666;
+  text-align: center;
+}
+
+.example-zh {
+  color: #888;
+  font-size: 0.95rem;
+  margin-top: 0.3rem;
+  text-align: center;
 }
 
 .controls {
@@ -135,6 +165,21 @@ button:hover {
   justify-content: center;
   gap: 1rem;
   margin-top: 2rem;
+}
+
+.progress {
+  text-align: center;
+  color: #999;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.credit {
+  text-align: center;
+  color: #aaa;
+  font-size: 0.78rem;
+  margin: 2.5rem 0 1rem;
+  line-height: 1.8;
 }
 
 .modal {
@@ -145,6 +190,7 @@ button:hover {
   width: 100%;
   height: 100%;
   background: rgba(0,0,0,0.5);
+  z-index: 10;
 }
 
 .modal-content {
@@ -167,16 +213,82 @@ button:hover {
   cursor: pointer;
 }
 
+.master-item {
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0;
+}
+
+.master-item:last-child {
+  border-bottom: none;
+}
+
+.master-item .word-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.master-item .kanji {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.master-item .kana {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.master-item .pos {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.master-item .meaning {
+  margin: 0.2rem 0;
+}
+
+.master-item .example {
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.master-item .unmaster {
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  background: var(--accent);
+}
+
+.empty {
+  color: #999;
+  text-align: center;
+  padding: 2rem 0;
+}
+
 @media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .stats {
+    gap: 1rem;
+  }
+
+  .stats div {
+    font-size: 1rem;
+  }
+
   .flashcard {
-      height: 300px;
+    height: 320px;
   }
-  
+
   .kanji {
-      font-size: 2.5rem;
+    font-size: 2.5rem;
   }
-  
+
   .controls {
-      flex-wrap: wrap;
+    flex-wrap: wrap;
   }
 }
